@@ -1,0 +1,23 @@
+name: Payment CI
+
+on:
+  push:
+    paths:
+      - "payment/**"
+      - ".github/workflows/payment-ci.yml"
+      - ".github/workflows/_service-ci-template.yml"
+  pull_request:
+    paths:
+      - "payment/**"
+      - ".github/workflows/payment-ci.yml"
+      - ".github/workflows/_service-ci-template.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  service-ci:
+    name: payment - Service CI
+    uses: ./.github/workflows/_service-ci-template.yml
+    with:
+      service_name: payment

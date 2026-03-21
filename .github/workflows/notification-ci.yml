@@ -1,0 +1,23 @@
+name: Notification CI
+
+on:
+  push:
+    paths:
+      - "notification/**"
+      - ".github/workflows/notification-ci.yml"
+      - ".github/workflows/_service-ci-template.yml"
+  pull_request:
+    paths:
+      - "notification/**"
+      - ".github/workflows/notification-ci.yml"
+      - ".github/workflows/_service-ci-template.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  service-ci:
+    name: notification - Service CI
+    uses: ./.github/workflows/_service-ci-template.yml
+    with:
+      service_name: notification
